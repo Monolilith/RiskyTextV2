@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4b1d52" />
+  <title>Risky Text</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="rotate-hint" class="rotate-hint" aria-hidden="true">
+    <p>Rotate to portrait for the best experience</p>
+  </div>
+
+  <div id="phone-shell" class="phone-shell">
+    <div class="status-bar" aria-hidden="true"></div>
+    <header class="header" id="header">
+      <img id="header-avatar" class="header-avatar" src="" alt="" width="72" height="72" />
+      <p id="header-name" class="header-name-pill"></p>
+    </header>
+
+    <main class="chat-panel">
+      <div id="chat-scroll" class="chat-scroll" role="log" aria-live="polite"></div>
+    </main>
+
+    <footer class="choice-panel" id="choice-panel" hidden>
+      <p class="choice-prompt">What will you say?</p>
+      <div id="choice-buttons" class="choice-buttons"></div>
+    </footer>
+  </div>
+
+  <div id="ending-overlay" class="ending-overlay" hidden>
+    <div class="ending-card-wrap">
+      <canvas id="ending-canvas" width="360" height="640" aria-label="Ending summary"></canvas>
+      <button type="button" id="play-again" class="play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

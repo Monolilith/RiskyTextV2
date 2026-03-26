@@ -1,0 +1,388 @@
+{
+  "meta": {
+    "title": "Risky Text — Episode 1 (Placeholder)",
+    "version": "0.1",
+    "startNode": "intro_01",
+    "exName": "Ex — DO NOT REPLY!!!",
+    "exAvatar": "images/placeholders/avatar.svg",
+    "totalEndings": 4
+  },
+  "nodes": {
+    "intro_01": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "ex",
+          "text": "Hey. It's been a minute.",
+          "delay": 700,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "I saw your story today and my thumb hovered forever.",
+          "delay": 900,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "Not because I'm messy—okay, maybe a little messy.",
+          "delay": 800,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "Can I say I miss the easy parts out loud, or is that against the rules?",
+          "delay": 1000,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "image": "images/placeholders/chat-photo.svg",
+          "delay": 600,
+          "typing": true
+        }
+      ],
+      "next": "choice_01"
+    },
+    "choice_01": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "warm_line",
+          "text": "I miss chatting with you too. (Carefully.)",
+          "stat_changes": {
+            "attraction": 2,
+            "compassion": 1,
+            "control": -1
+          },
+          "next": "seq_warm"
+        },
+        {
+          "id": "boundary_line",
+          "text": "I'm trying to keep things peaceful.",
+          "stat_changes": {
+            "control": 2,
+            "confidence": 1,
+            "compassion": -1
+          },
+          "next": "seq_boundary"
+        }
+      ]
+    },
+    "seq_warm": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "I miss the easy parts, not the chaos.",
+          "delay": 400,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "Ouch, fair. I earned 'chaos.'",
+          "delay": 750,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "What if I started simple—coffee, daylight, no drama promises?",
+          "delay": 900,
+          "typing": true
+        }
+      ],
+      "next": "choice_02"
+    },
+    "seq_boundary": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "Please don't 'accidentally' react to everything I post.",
+          "delay": 450,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "…Okay. That was a gut punch wrapped in politeness.",
+          "delay": 800,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "I can do smaller steps. One message, not a novel.",
+          "delay": 850,
+          "typing": true
+        }
+      ],
+      "next": "choice_02"
+    },
+    "choice_02": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "coffee_ok",
+          "text": "One coffee sounds… possible.",
+          "stat_changes": {
+            "compassion": 2,
+            "attraction": 1,
+            "control": -1
+          },
+          "next": "seq_coffee"
+        },
+        {
+          "id": "space_need",
+          "text": "I need space more than coffee right now.",
+          "stat_changes": {
+            "confidence": 2,
+            "control": 1,
+            "attraction": -1
+          },
+          "next": "seq_space"
+        }
+      ]
+    },
+    "seq_coffee": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "Okay. Bright place. Short time.",
+          "delay": 400,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "I'll pick somewhere loud so we can't spiral in whispers.",
+          "delay": 800,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "If you laugh once, I'll count it as a win.",
+          "delay": 750,
+          "typing": true
+        }
+      ],
+      "next": "seq_merge"
+    },
+    "seq_space": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "Space isn't punishment. It's maintenance.",
+          "delay": 450,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "I hear you. I hate it, but I hear you.",
+          "delay": 850,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "I'll back up. No flood of notifications tonight.",
+          "delay": 800,
+          "typing": true
+        }
+      ],
+      "next": "seq_merge"
+    },
+    "seq_merge": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "ex",
+          "text": "Whatever you pick, I'm not going to beg in your DMs.",
+          "delay": 800,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "Real talk: are you doing okay without me—like actually okay?",
+          "delay": 950,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "And if the answer is no, I'll live with it.",
+          "delay": 800,
+          "typing": true
+        }
+      ],
+      "next": "choice_03"
+    },
+    "choice_03": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "honest_soft",
+          "text": "I'm okay. Some days are louder than others.",
+          "stat_changes": {
+            "compassion": 2,
+            "confidence": 1
+          },
+          "next": "seq_after_soft"
+        },
+        {
+          "id": "keep_brief",
+          "text": "I'd rather not unpack feelings by text.",
+          "stat_changes": {
+            "control": 2,
+            "confidence": 1
+          },
+          "next": "seq_after_brief"
+        }
+      ]
+    },
+    "seq_after_soft": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "I'm okay. Mostly. Not looking for a midnight spiral.",
+          "delay": 450,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "That's… surprisingly gentle. Thank you for saying it straight.",
+          "delay": 900,
+          "typing": true
+        }
+      ],
+      "next": "seq_before_final"
+    },
+    "seq_after_brief": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "player",
+          "text": "Let's keep this brief and kind.",
+          "delay": 400,
+          "typing": false
+        },
+        {
+          "sender": "ex",
+          "text": "Respected. I can work with brief and kind.",
+          "delay": 800,
+          "typing": true
+        }
+      ],
+      "next": "seq_before_final"
+    },
+    "seq_before_final": {
+      "type": "message_sequence",
+      "messages": [
+        {
+          "sender": "ex",
+          "text": "Then I'll keep it short.",
+          "delay": 700,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "If you ever want a clean reset conversation, I'm here.",
+          "delay": 900,
+          "typing": true
+        },
+        {
+          "sender": "ex",
+          "text": "That's all. Really.",
+          "delay": 650,
+          "typing": true
+        }
+      ],
+      "next": "choice_04"
+    },
+    "choice_04": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "prove_consistency",
+          "text": "If you mean that, prove it with consistency.",
+          "stat_changes": {
+            "control": 2,
+            "confidence": 1
+          },
+          "next": "ending_gate"
+        },
+        {
+          "id": "slow_try",
+          "text": "One more slow try. No old games.",
+          "stat_changes": {
+            "attraction": 2,
+            "compassion": 1
+          },
+          "next": "ending_gate"
+        }
+      ]
+    },
+    "ending_gate": {
+      "type": "conditional",
+      "conditions": [
+        {
+          "if": {
+            "all": [
+              { "confidence": { "gte": 3 } },
+              { "control": { "gte": 2 } }
+            ]
+          },
+          "next": "ending_cool_head"
+        },
+        {
+          "if": {
+            "compassion": { "gte": 4 }
+          },
+          "next": "ending_big_heart"
+        },
+        {
+          "if": {
+            "all": [
+              { "attraction": { "gte": 3 } },
+              { "control": { "lte": 0 } }
+            ]
+          },
+          "next": "ending_spark_risk"
+        },
+        {
+          "else": "ending_middle_road"
+        }
+      ]
+    },
+    "ending_cool_head": {
+      "type": "ending",
+      "endingId": "cool_head",
+      "title": "Placeholder: Cool Head",
+      "description": "You kept your standards in the chat. (Replace this copy.)",
+      "image": "images/placeholders/ending.svg",
+      "fakePlayerPercent": "Only 9% of players got this ending"
+    },
+    "ending_big_heart": {
+      "type": "ending",
+      "endingId": "big_heart",
+      "title": "Placeholder: Big Heart",
+      "description": "You stayed kind without losing your voice. (Replace this copy.)",
+      "image": "images/placeholders/ending.svg",
+      "fakePlayerPercent": "Only 14% of players got this ending"
+    },
+    "ending_spark_risk": {
+      "type": "ending",
+      "endingId": "spark_risk",
+      "title": "Placeholder: Spark Risk",
+      "description": "The chemistry is still loud—boundaries are shakier. (Replace this copy.)",
+      "image": "images/placeholders/ending.svg",
+      "fakePlayerPercent": "Only 21% of players got this ending"
+    },
+    "ending_middle_road": {
+      "type": "ending",
+      "endingId": "middle_road",
+      "title": "Placeholder: Middle Road",
+      "description": "It's complicated—and you didn't pretend it wasn't. (Replace this copy.)",
+      "image": "images/placeholders/ending.svg",
+      "fakePlayerPercent": "Only 31% of players got this ending"
+    }
+  }
+}

@@ -24,13 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare site (game assets only)
+        run: |
+          mkdir -p _site
+          cp .nojekyll index.html style.css app.js game.js engine.js audioCue.js endingCanvas.js _site/
+          cp -r data images _site/
+
       - name: Configure Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
